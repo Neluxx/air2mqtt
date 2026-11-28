@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
+## [v1.0.0](https://github.com/Neluxx/air2mqtt/releases/tag/v1.0.0) - 2026-11-28
+
+### Changed
+- **Breaking:** prefix the device identifier, the unique IDs and the discovery topic in Home Assistant with `air2mqtt_`, so they cannot clash with other MQTT devices that use the hostname. After updating, delete the old device in Home Assistant and clear its retained discovery config (`homeassistant/device/<DEVICE_ID>/config`), see [Uninstalling](https://github.com/Neluxx/air2mqtt/blob/main/docs/INSTALLATION.md#uninstalling).
+- Recommend setting `DEVICE_ID` explicitly in the documentation and `.env.example`
+- Mark the project as stable and define its public interface for Semantic Versioning
+
 ## [v0.2.0](https://github.com/Neluxx/air2mqtt/releases/tag/v0.2.0) - 2026-11-24
 
 ### Changed
