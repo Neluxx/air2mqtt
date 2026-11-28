@@ -16,7 +16,7 @@ At startup, air2mqtt loads a `.env` file from the current working directory, or 
 | `MQTT_KEEPALIVE` | `60` | MQTT keepalive in seconds |
 | `MQTT_BASE_TOPIC` | `air2mqtt` | Prefix for state and availability topics |
 | `HA_DISCOVERY_PREFIX` | `homeassistant` | Home Assistant discovery prefix |
-| `DEVICE_ID` | hostname | Stable, unique ID of this device |
+| `DEVICE_ID` | hostname | Stable, unique ID of this device. Setting it explicitly is recommended. |
 | `DEVICE_NAME` | `Air2MQTT` | Device name shown in Home Assistant |
 | `READ_INTERVAL` | `60` | Seconds between measurements (minimum 5) |
 | `TEMPERATURE_OFFSET` | `0` | BME680 temperature correction in °C (−10 to 10). Humidity is corrected too. |
@@ -29,9 +29,9 @@ Boolean values accept `true`/`false`, `yes`/`no`, `on`/`off` and `1`/`0`. If a v
 
 ### Device ID
 
-`DEVICE_ID` is used in the MQTT topics and in the entity IDs in Home Assistant. It is converted to lowercase, and every character other than `a-z`, `0-9`, `_` and `-` becomes `_`. For example, `Living Room` becomes `living_room`.
+`DEVICE_ID` is used in the MQTT topics and, prefixed with `air2mqtt_`, in the device and unique IDs in Home Assistant. It is converted to lowercase, and every character other than `a-z`, `0-9`, `_` and `-` becomes `_`. For example, `Living Room` becomes `living_room`.
 
-Keep the ID stable: changing it creates a new device in Home Assistant. If you run air2mqtt on several devices, give each one a unique ID, such as `livingroom` or `bedroom`.
+Set the ID explicitly and keep it stable: changing it, or renaming the Pi while relying on the hostname default, creates a new device in Home Assistant. If you run air2mqtt on several devices, give each one a unique ID, such as `livingroom` or `bedroom`.
 
 ### Discovery prefix
 

@@ -26,8 +26,10 @@ MQTT_HOST=homeassistant.local
 MQTT_USERNAME=air2mqtt
 MQTT_PASSWORD=change-me
 
+# Recommended: a stable ID, so a new hostname does not create a new device
+DEVICE_ID=livingroom
+
 # Optional
-#DEVICE_ID=livingroom
 #DEVICE_NAME=Living Room
 #READ_INTERVAL=60
 #TEMPERATURE_OFFSET=0
@@ -51,11 +53,11 @@ cd /opt/air2mqtt
 You should see output like this:
 
 ```
-INFO     air2mqtt: Starting air2mqtt 0.1.0 as device 'raspberrypi'.
+INFO     air2mqtt: Starting air2mqtt 1.0.0 as device 'livingroom'.
 INFO     air2mqtt.sensors.bme680: BME680 initialised.
 INFO     air2mqtt.sensors.mhz19: MH-Z19 initialised on /dev/serial0.
 INFO     air2mqtt.mqtt_client: Connected to MQTT broker.
-INFO     air2mqtt.app: Published Home Assistant discovery to homeassistant/device/raspberrypi/config.
+INFO     air2mqtt.app: Published Home Assistant discovery to homeassistant/device/air2mqtt_livingroom/config.
 INFO     air2mqtt.app: BME680: temperature=21.4 °C, humidity=48.1 %, pressure=1013.2 hPa
 INFO     air2mqtt.app: MH-Z19: carbon_dioxide=812 ppm
 ```
@@ -142,7 +144,7 @@ Then delete the device in Home Assistant under **Settings → Devices & services
 
 ```bash
 mosquitto_pub -h <broker> -u <user> -P <password> -r -n \
-  -t homeassistant/device/<DEVICE_ID>/config
+  -t homeassistant/device/air2mqtt_<DEVICE_ID>/config
 ```
 
 ## Installing from source

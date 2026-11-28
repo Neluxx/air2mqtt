@@ -10,6 +10,10 @@ from air2mqtt.metrics import Metric
 
 REPOSITORY_URL = "https://github.com/Neluxx/air2mqtt"
 
+# Prefixed to all IDs in Home Assistant so they cannot clash with other MQTT devices
+# that also use the hostname as their ID.
+_ID_PREFIX = "air2mqtt"
+
 _DISCOVERY_QOS = 1
 
 
@@ -26,12 +30,17 @@ class Topics:
         return f"{self.base_topic}/{self.device_id}"
 
     @property
+    def node_id(self) -> str:
+        """ID of this node in Home Assistant (device identifier and discovery topic)."""
+        return f"{_ID_PREFIX}_{self.device_id}"
+
+    @property
     def availability(self) -> str:
         return f"{self.root}/availability"
 
     @property
     def discovery(self) -> str:
-        return f"{self.discovery_prefix}/device/{self.device_id}/config"
+        return f"{self.discovery_prefix}/device/{self.node_id}/config"
 
     @property
     def homeassistant_status(self) -> str:
@@ -51,7 +60,7 @@ def build_discovery_payload(
     """Describe the device and one sensor entity per metric for Home Assistant."""
     return {
         "device": {
-            "identifiers": [topics.device_id],
+            "identifiers": [topics.node_id],
             "name": device_name,
             "model": "Air2MQTT",
             "sw_version": sw_version,
@@ -85,4 +94,4 @@ def _sensor_component(topics: Topics, metric: Metric, expire_after: int) -> dict
 
 
 def _unique_id(topics: Topics, metric: Metric) -> str:
-    return f"{topics.device_id}_{metric.key}"
+    return f"{topics.node_id}_{metric.key}"

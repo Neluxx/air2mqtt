@@ -33,7 +33,7 @@ These examples use `DEVICE_ID=livingroom` and the default prefixes:
 
 | Topic | Payload | QoS | Retained |
 | --- | --- | --- | --- |
-| `homeassistant/device/livingroom/config` | Discovery JSON | 1 | yes |
+| `homeassistant/device/air2mqtt_livingroom/config` | Discovery JSON | 1 | yes |
 | `air2mqtt/livingroom/availability` | `online` / `offline` | 1 | yes |
 | `air2mqtt/livingroom/temperature` | `21.4` | 0 | no |
 | `air2mqtt/livingroom/humidity` | `48.1` | 0 | no |

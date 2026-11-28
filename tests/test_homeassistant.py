@@ -5,8 +5,9 @@ TOPICS = Topics(base_topic="air2mqtt", discovery_prefix="homeassistant", device_
 
 
 def test_topics() -> None:
+    assert TOPICS.node_id == "air2mqtt_livingroom"
     assert TOPICS.availability == "air2mqtt/livingroom/availability"
-    assert TOPICS.discovery == "homeassistant/device/livingroom/config"
+    assert TOPICS.discovery == "homeassistant/device/air2mqtt_livingroom/config"
     assert TOPICS.homeassistant_status == "homeassistant/status"
     assert TOPICS.state(TEMPERATURE) == "air2mqtt/livingroom/temperature"
 
@@ -20,12 +21,15 @@ def test_discovery_payload_contains_one_component_per_metric() -> None:
         expire_after=180,
     )
 
-    assert payload["device"]["identifiers"] == ["livingroom"]
+    assert payload["device"]["identifiers"] == ["air2mqtt_livingroom"]
     assert payload["device"]["sw_version"] == "1.2.3"
     assert payload["availability_topic"] == TOPICS.availability
-    assert set(payload["components"]) == {"livingroom_temperature", "livingroom_carbon_dioxide"}
+    assert set(payload["components"]) == {
+        "air2mqtt_livingroom_temperature",
+        "air2mqtt_livingroom_carbon_dioxide",
+    }
 
-    co2 = payload["components"]["livingroom_carbon_dioxide"]
+    co2 = payload["components"]["air2mqtt_livingroom_carbon_dioxide"]
     assert co2["platform"] == "sensor"
     assert co2["device_class"] == "carbon_dioxide"
     assert co2["unit_of_measurement"] == "ppm"
