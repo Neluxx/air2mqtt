@@ -70,7 +70,13 @@ Dependencies are passed in explicitly: `__main__.py` is the only module that rea
 
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>: <short description>`. Common types are `feat`, `fix`, `docs`, `refactor`, `chore` and `build`.
 - **Changelog:** add every user-facing change to the `Unreleased` section of [CHANGELOG.md](../CHANGELOG.md), following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-- **Versioning** follows [Semantic Versioning](https://semver.org/).
+- **Versioning** follows [Semantic Versioning](https://semver.org/). The public interface consists of:
+  - the environment variables, their meaning and their defaults,
+  - the MQTT topics and their payloads,
+  - the device and unique IDs in Home Assistant,
+  - the exit codes (`0` stopped, `1` no sensor found, `2` configuration error).
+
+  Changing any of these in an incompatible way requires a new major version. The Python modules are internal and may change in any release.
 
 ## Releasing
 
