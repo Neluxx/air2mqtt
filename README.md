@@ -47,7 +47,10 @@ python3 -m venv .venv
 MQTT_HOST=homeassistant.local
 MQTT_USERNAME=air2mqtt
 MQTT_PASSWORD=change-me
+DEVICE_ID=livingroom
 ```
+
+Set `DEVICE_ID` to a stable name. It defaults to the hostname, so renaming the Pi would otherwise create a new device in Home Assistant.
 
 **3. Run:**
 
